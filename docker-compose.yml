@@ -1,0 +1,40 @@
+services:
+  tbank-mobile:
+    build: .
+    init: true
+    restart: unless-stopped
+    command: ["tbank-mobile-server"]
+    environment:
+      TBANK_SERVER_TOKEN: ${TBANK_SERVER_TOKEN:?Set a random 32+ character bearer token}
+      TBANK_MOBILE_HOST: 0.0.0.0
+      TBANK_MOBILE_PORT: "8081"
+      TBANK_SESSION: /data/session.json
+      TBANK_ATTEMPTS: /data/attempts.jsonl
+      TBANK_EVENTS: /data/events.jsonl
+      TBANK_TRACE_FILE: /data/calls.jsonl
+      TBANK_RECEIPTS: /data/receipts
+      TBANK_CHAT_FILES: /data/chat-files
+      TBANK_MAX_TRANSFER_RUB: ${TBANK_MAX_TRANSFER_RUB:-10000}
+      TZ: ${TZ:-Europe/Moscow}
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8081:8081"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /home/appuser:size=32m,uid=1001,gid=1001,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=3).read()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,33 @@
+[project]
+name = "tbank-mobile-agent"
+version = "0.1.2"
+description = "Mobile-only T-Bank (Т-Банк) MCP server, interactive login CLI, and private HTTP adapter."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  # <2 is load-bearing: mcp 2.0.0 dropped `mcp.server.fastmcp`, which
+  # src/server.py imports directly.
+  "mcp>=1.2,<2",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+checkout = ["playwright>=1.40"]
+test = ["pytest>=8.0.0"]
+
+[project.scripts]
+tbank-mcp = "src.server:main"
+tbank-mobile-login = "tbank_mobile.login:main"
+tbank-mobile-server = "tbank_mobile.http_server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# `ca.roots` and `docs` are runtime data directories resolved relative to `src/`.
+packages = ["src", "tbank_mobile", "ca.roots", "docs"]
+
+[tool.setuptools.package-data]
+"ca.roots" = ["*.pem"]
+"docs" = ["*.md"]

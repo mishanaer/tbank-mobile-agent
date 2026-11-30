@@ -1,0 +1,27 @@
+{
+  "name": "tbank",
+  "displayName": "T-Bank Mobile MCP",
+  "version": "0.1.2",
+  "description": "T-Bank (Т-Банк) mobile banking MCP server: счета, операции, заказ продуктов, переводы, мессенджер, инвестиции.",
+  "author": {
+    "name": "mishanaer",
+    "url": "https://github.com/mishanaer"
+  },
+  "homepage": "https://github.com/mishanaer/tbank-mobile-agent",
+  "repository": "https://github.com/mishanaer/tbank-mobile-agent",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "banking",
+    "mcp",
+    "russian",
+    "tbank",
+    "tinkoff"
+  ],
+  "mcpServers": {
+    "tbank": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/tbank-mcp",
+      "cwd": "${CLAUDE_PLUGIN_ROOT}"
+    }
+  }
+}

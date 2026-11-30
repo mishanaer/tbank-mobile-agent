@@ -1,0 +1,27 @@
+{
+  "name": "tbank-mobile-agent",
+  "owner": {
+    "name": "mishanaer",
+    "url": "https://github.com/mishanaer"
+  },
+  "metadata": {
+    "description": "T-Bank (Т-Банк) mobile banking MCP server, interactive login CLI, and private HTTP adapter.",
+    "version": "0.1.2"
+  },
+  "plugins": [
+    {
+      "name": "tbank",
+      "source": "./",
+      "description": "T-Bank mobile banking MCP + 11 skills",
+      "version": "0.1.2",
+      "keywords": [
+        "finance",
+        "banking",
+        "mcp",
+        "russian",
+        "tbank",
+        "tinkoff"
+      ]
+    }
+  ]
+}
